@@ -19,6 +19,13 @@ public class Job {
     private String location;
     private Double salary;
 
+    @Column(columnDefinition = "TEXT")
+    private String applyLink;
+
+    private String lastDate;
+    private String vacancies;
+    private String eligibility;
+
     public Job() {}
 
     public Job(String title, String department, String description, String location, Double salary) {
@@ -27,6 +34,19 @@ public class Job {
         this.description = description;
         this.location = location;
         this.salary = salary;
+    }
+
+    public Job(String title, String department, String description, String location, Double salary,
+               String applyLink, String lastDate, String vacancies, String eligibility) {
+        this.title = title;
+        this.department = department;
+        this.description = description;
+        this.location = location;
+        this.salary = salary;
+        this.applyLink = applyLink;
+        this.lastDate = lastDate;
+        this.vacancies = vacancies;
+        this.eligibility = eligibility;
     }
 
     // Getters and Setters
@@ -47,4 +67,16 @@ public class Job {
 
     public Double getSalary() { return salary; }
     public void setSalary(Double salary) { this.salary = salary; }
+
+    public String getApplyLink() { return applyLink; }
+    public void setApplyLink(String applyLink) { this.applyLink = applyLink; }
+
+    public String getLastDate() { return lastDate; }
+    public void setLastDate(String lastDate) { this.lastDate = lastDate; }
+
+    public String getVacancies() { return vacancies; }
+    public void setVacancies(String vacancies) { this.vacancies = vacancies; }
+
+    public String getEligibility() { return eligibility; }
+    public void setEligibility(String eligibility) { this.eligibility = eligibility; }
 }

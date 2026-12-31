@@ -33,6 +33,10 @@ public class JobService {
         job.setDescription(jobDto.getDescription());
         job.setLocation(jobDto.getLocation());
         job.setSalary(jobDto.getSalary());
+        job.setApplyLink(jobDto.getApplyLink());
+        job.setLastDate(jobDto.getLastDate());
+        job.setVacancies(jobDto.getVacancies());
+        job.setEligibility(jobDto.getEligibility());
         return jobRepository.save(job);
     }
 

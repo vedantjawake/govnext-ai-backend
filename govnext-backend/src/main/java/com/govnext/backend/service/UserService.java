@@ -1,6 +1,5 @@
 package com.govnext.backend.service;
 
-import com.govnext.backend.dto.UserDto;
 import com.govnext.backend.dto.UserProfileDto;
 import com.govnext.backend.entity.User;
 import com.govnext.backend.exception.ResourceNotFoundException;
@@ -24,9 +23,7 @@ public class UserService {
     }
 
     public User getUserById(Long id) {
-        if (id == null) {
-            throw new IllegalArgumentException("User ID cannot be null");
-        }
+        if (id == null) throw new IllegalArgumentException("User ID cannot be null");
         return userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
     }
@@ -35,14 +32,17 @@ public class UserService {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
 
-        return new UserProfileDto(user.getName(), user.getEmail(), Collections.emptyList(), Collections.emptyList());
-    }
-
-    public User updateUser(Long id, UserDto userDto) {
-        User user = getUserById(id);
-        user.setName(userDto.getName());
-        user.setEmail(userDto.getEmail());
-        return userRepository.save(user);
+        return new UserProfileDto(
+                user.getId(),
+                user.getName(),
+                user.getEmail(),
+                user.getDob(),
+                user.getState(),
+                user.getCategory(),
+                user.getExperience(),
+                Collections.emptyList(),
+                Collections.emptyList()
+        );
     }
 
     public void deleteUser(Long id) {
